@@ -2,12 +2,166 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TOEIC Study</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOEIC MASTER</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6fb;
+  color: #202b45;
+}
+header {
+  background: #243b80;
+  color: white;
+  padding: 28px 8%;
+}
+header h1 { margin: 0; font-size: 28px; }
+header p { color: #dce5ff; }
+main { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+.welcome {
+  background: white;
+  padding: 28px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+}
+.welcome h2 { margin-top: 0; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 18px;
+}
+.card {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px #00000008;
+}
+.card h3 { margin-top: 0; }
+.card p { color: #69758c; line-height: 1.6; }
+button {
+  background: #3155b7;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 18px;
+  cursor: pointer;
+  font-size: 14px;
+}
+button:hover { background: #203e91; }
+.progress {
+  background: #e6eaf3;
+  height: 10px;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+.progress div {
+  width: 0%;
+  background: #4169d8;
+  height: 10px;
+  border-radius: 10px;
+}
+#study {
+  display: none;
+  margin-top: 24px;
+}
+footer {
+  text-align: center;
+  padding: 35px;
+  color: #8992a5;
+}
+</style>
 </head>
 <body>
-    <h1>TOEIC Study</h1>
-    <p>나만의 토익 공부를 시작해 보세요!</p>
+
+<header>
+  <h1>TOEIC MASTER</h1>
+  <p>나만의 토익 학습 공간</p>
+</header>
+
+<main>
+  <section class="welcome">
+    <h2>오늘도 토익 목표를 향해!</h2>
+    <p>꾸준한 학습으로 목표 점수에 도전해 보세요.</p>
+    <strong>오늘의 학습 진행률</strong>
+    <div class="progress"><div id="bar"></div></div>
+    <p id="percent">0% 완료</p>
+  </section>
+
+  <h2>학습 메뉴</h2>
+  <section class="grid">
+    <div class="card">
+      <h3>📚 VOCA</h3>
+      <p>토익 필수 영단어와 뜻을 학습하세요.</p>
+      <button onclick="startVoca()">단어 학습하기</button>
+    </div>
+    <div class="card">
+      <h3>🎧 LISTENING</h3>
+      <p>Part 1~4 듣기 실력을 향상시키세요.</p>
+      <button onclick="alert('LC 학습 기능은 준비 중입니다.')">LC 학습하기</button>
+    </div>
+    <div class="card">
+      <h3>📝 READING</h3>
+      <p>Part 5~7 문법과 독해를 연습하세요.</p>
+      <button onclick="alert('RC 학습 기능은 준비 중입니다.')">RC 학습하기</button>
+    </div>
+    <div class="card">
+      <h3>📊 MY RECORD</h3>
+      <p>나의 학습 진행 상황을 확인하세요.</p>
+      <button onclick="alert('학습 기록 기능은 준비 중입니다.')">학습 기록</button>
+    </div>
+  </section>
+
+  <section id="study" class="card">
+    <h2>오늘의 토익 단어</h2>
+    <h3 id="word">ACQUIRE</h3>
+    <p id="meaning">뜻을 생각해 보세요.</p>
+    <button onclick="showMeaning()">정답 확인</button>
+    <button onclick="nextWord()">다음 단어</button>
+  </section>
+</main>
+
+<footer>TOEIC MASTER © 2026</footer>
+
+<script>
+const words = [
+  ["ACQUIRE","얻다, 습득하다"],
+  ["APPROVE","승인하다"],
+  ["CONDUCT","수행하다, 실시하다"],
+  ["EFFICIENT","효율적인"],
+  ["EXTEND","연장하다, 확장하다"]
+];
+
+let index = 0;
+let completed = 0;
+
+function startVoca() {
+  document.getElementById("study").style.display = "block";
+  index = 0;
+  showWord();
+}
+
+function showWord() {
+  document.getElementById("word").textContent = words[index][0];
+  document.getElementById("meaning").textContent = "뜻을 생각해 보세요.";
+}
+
+function showMeaning() {
+  document.getElementById("meaning").textContent = words[index][1];
+}
+
+function nextWord() {
+  completed++;
+  index = (index + 1) % words.length;
+  showWord();
+
+  let percent = Math.min(completed * 20, 100);
+  document.getElementById("bar").style.width = percent + "%";
+  document.getElementById("percent").textContent = percent + "% 완료";
+}
+</script>
+
 </body>
 </html>
